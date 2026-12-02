@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATIAN CBT PAS KAMIS BOSKUHH</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #fff0f6;
+      color: #4a152c;
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(219, 39, 119, 0.14);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed #fbcfe8;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-size: 19px;
+      color: #be185d;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #883959;
+    }
+
+    .timer-box {
+      background: #ffe4ef;
+      border: 1.5px solid #ec4899;
+      color: #be185d;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .warning-banner {
+      background: #fff1f2;
+      border-left: 4px solid #e11d48;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #9f1239;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .nav-nomor {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .btn-nomor {
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid #f472b6;
+      background: #fff5f9;
+      color: #be185d;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-nomor.aktif {
+      background: #db2777;
+      color: #ffffff;
+      border-color: #be185d;
+    }
+
+    .btn-nomor.terjawab {
+      background: #fbcfe8;
+      border-color: #ec4899;
+    }
+
+    .meta-soal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .nomor-teks {
+      font-size: 13px;
+      font-weight: 800;
+      color: #db2777;
+    }
+
+    .badge-tipe {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
+    .pertanyaan {
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      font-weight: 600;
+      white-space: pre-line;
+    }
+
+    .opsi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid #f9a8d4;
+      border-radius: 12px;
+      background: #fffafd;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .opsi-item:hover {
+      background: #ffe6f0;
+    }
+
+    .opsi-item.dipilih {
+      background: #fce7f3;
+      border-color: #db2777;
+      font-weight: 600;
+    }
+
+    .opsi-huruf {
+      font-weight: 800;
+      color: #be185d;
+      min-width: 24px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      margin-top: 20px;
+      border-top: 1.5px solid #fbcfe8;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sekunder {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .btn-utama {
+      background: #ec4899;
+      color: #ffffff;
+    }
+
+    .btn-submit {
+      background: #be185d;
+      color: #ffffff;
+    }
+
+    .lock-panel {
+      display: none;
+      text-align: center;
+      padding: 22px 12px;
+    }
+
+    .lock-icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+    }
+
+    .lock-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #be123c;
+      margin-bottom: 8px;
+    }
+
+    .lock-desc {
+      font-size: 14px;
+      color: #881337;
+      line-height: 1.55;
+      max-width: 540px;
+      margin: 0 auto 18px;
+    }
+
+    .skor-ringkas {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: #fff1f2;
+      border: 2px solid #fb7185;
+      margin-bottom: 18px;
+    }
+
+    .skor-ringkas .angka {
+      font-size: 36px;
+      font-weight: 900;
+      color: #e11d48;
+    }
+
+    .admin-unlock-box {
+      max-width: 360px;
+      margin: 18px auto 0;
+      padding: 16px;
+      border-radius: 14px;
+      background: #fff5f9;
+      border: 1.5px dashed #f472b6;
+    }
+
+    .admin-unlock-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9d174d;
+      margin-bottom: 8px;
+    }
+
+    .admin-unlock-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #f472b6;
+      font-size: 14px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .pesan-pin {
+      font-size: 12px;
+      color: #be123c;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .pembahasan-list {
+      text-align: left;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pembahasan-item {
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff5f9;
+      border: 1px solid #f9a8d4;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>(LATIHAN CBT PAI BY MASGERRR)</h1>
+        <p>Penilaian Akhir Semester Ganjil 2026–2027 • 50 Butir Soal Pilihan Ganda</p>
+      </div>
+      <div class="timer-box" id="timer">75:00</div>
+    </div>
+
+    <div id="ujian-panel">
+      <div class="warning-banner">
+        <strong>Sistem Pengawas Aktif:</strong> OJO PINDAH TAB, OJO REFRESH, OJO BACK, OJO NGE CHEAT!! TIMBANG TAK GAE RAME!!
+      </div>
+
+      <div class="nav-nomor" id="nav-nomor"></div>
+
+      <div class="meta-soal">
+        <span class="nomor-teks" id="nomor-teks">Soal 1 dari 50</span>
+        <span class="badge-tipe" id="badge-tipe">Pilihan Ganda</span>
+      </div>
+
+      <div class="pertanyaan" id="pertanyaan"></div>
+      <div class="opsi-list" id="opsi-list"></div>
+
+      <div class="footer-nav">
+        <button type="button" class="btn btn-sekunder" id="btn-prev">Sebelumnya</button>
+        <button type="button" class="btn btn-utama" id="btn-next">Berikutnya</button>
+        <button type="button" class="btn btn-submit" id="btn-submit">Selesai & Submit</button>
+      </div>
+    </div>
+
+    <div id="lock-panel" class="lock-panel">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title" id="lock-title">Sesi Ujian Terkunci</div>
+      <p class="lock-desc" id="lock-desc">
+        Perangkat ini telah menyelesaikan atau melanggar aturan keluar tab ujian. Halaman tidak dapat diulang meskipun di-refresh tanpa izin pengawas.
+      </p>
+
+      <div class="skor-ringkas">
+        <div style="font-size: 12px; font-weight: 700; color: #9f1239;">NILAI AKHIR</div>
+        <div class="angka" id="skor-akhir">0</div>
+        <div style="font-size: 13px; color: #881337;" id="detail-skor">Benar 0 dari 50 soal</div>
+      </div>
+
+      <div class="admin-unlock-box">
+        <label for="input-pin">KODE IZIN PENGAWAS UNTUK MENGULANG UJIAN</label>
+        <input type="password" id="input-pin" placeholder="Masukkan PIN Pengawas" />
+        <button type="button" class="btn btn-submit" style="width: 100%;" id="btn-unlock">Izinkan Ulangi Ujian</button>
+        <div class="pesan-pin" id="pesan-pin"></div>
+      </div>
+
+      <div class="pembahasan-list" id="pembahasan-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const PIN_PENGAWAS = "202609";
+    const STORAGE_KEY = "cbt_pas_pai_ix_2026_2027_lock_v1";
+    const DURASI_MENIT = 75;
+
+    const bankSoal = [
+      {
+            "topik": "Semangat Keilmuan & Ayat/Hadis Ilmu",
+            "tanya": "1. Dalam Q.S. al-Mujadilah/58: 11, keterkaitan antara keimanan, kelapangan majelis, dan kedudukan orang berilmu menegaskan bahwa...",
+            "opsi": [
+                  "Derajat kemuliaan di sisi Allah dinaikkan bagi mereka yang memadukan keimanan dan ilmu, seiring kesediaan memberi ruang dalam majelis",
+                  "Kelapangan majelis menjadi syarat mutlak sebelum seseorang diperkenankan mempelajari ilmu syariat",
+                  "Keimanan dan ilmu ditempatkan pada dua tingkatan terpisah sehingga amal ilmiah tidak bergantung pada iman",
+                  "Ketinggian derajat orang berilmu ditentukan oleh luasnya majelis yang ia pimpin di tengah masyarakat"
+            ],
+            "kunci": 0,
+            "pembahasan": "Q.S. al-Mujadilah/58: 11 menghubungkan adab melapangkan majelis dengan meningginya derajat orang beriman dan berilmu."
+      },
+      {
+            "topik": "Waqaf & Tajwid",
+            "tanya": "2. Pada mushaf Al-Qur'an, tanda waqaf lazim (مـ) menuntut pembaca untuk berhenti di tempat tersebut karena...",
+            "opsi": [
+                  "Pembaca diwajibkan mengulang dari awal ayat jika kehabisan napas sebelum tanda tersebut",
+                  "Hukum bacaan huruf sebelumnya berubah menjadi mad lazim apabila bacaan diteruskan",
+                  "Menyambungkan bacaan secara langsung berpotensi mengaburkan atau menggeser maksud kalimat berikutnya",
+                  "Kalimat tersebut merupakan akhir kisah sehingga dilarang disambung dengan ayat sesudahnya dalam kondisi apa pun"
+            ],
+            "kunci": 2,
+            "pembahasan": "Waqaf lazim menandakan keharusan berhenti agar makna tidak tercampur atau menyimpang saat disambung."
+      },
+      {
+            "topik": "Waqaf & Tajwid",
+            "tanya": "3. Kehadiran tanda waqaf mamnu' (لا) di tengah lafaz Al-Qur'an pada dasarnya mengisyaratkan bahwa...",
+            "opsi": [
+                  "Pembaca dilarang berhenti di seluruh lafaz yang bertanda tersebut meskipun sudah berada di akhir ayat",
+                  "Tanda tersebut berfungsi membatalkan hukum idgham bila bacaan tetap disambungkan",
+                  "Pembaca sebaiknya tidak berhenti di posisi itu selama maknanya belum tuntas dan tidak memaksa terputusnya susunan kalimat",
+                  "Berhenti pada tanda itu selalu lebih utama daripada terus membaca hingga tanda waqaf berikutnya"
+            ],
+            "kunci": 2,
+            "pembahasan": "Waqaf mamnu' menandakan larangan berhenti pada titik yang dapat memutus makna secara kurang tepat."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "4. Orientasi utama menuntut ilmu dalam perspektif Islam yang paling tepat bagi seorang pelajar adalah...",
+            "opsi": [
+                  "Memisahkan keaktifan mencari ilmu dari pembiasaan ibadah dan perbaikan akhlak harian",
+                  "Menghadirkan ketundukan kepada Allah, menjernihkan nalar, serta menjadikan penguasaan ilmu sebagai sarana kemaslahatan",
+                  "Memprioritaskan capaian akademik instan demi pengakuan status sosial di lingkungan sekitar",
+                  "Menjadikan penguasaan materi pelajaran sebagai tolok ukur keunggulan pribadi atas teman sejawat"
+            ],
+            "kunci": 1,
+            "pembahasan": "Ilmu dalam Islam menyatukan ibadah, kejernihan berpikir, dan manfaat sosial."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "5. Mempelajari dan menguasai cabang keilmuan yang menopang kebutuhan vital serta keselamatan hidup masyarakat luas berhukum...",
+            "opsi": [
+                  "Fardu kifayah, selama belum terpenuhi secara memadai oleh pihak yang mampu di lingkungan tersebut",
+                  "Sunnah muakkadah yang tidak berdampak pada kewajiban kolektif komunitas",
+                  "Fardu ain bagi setiap individu tanpa memandang kapasitas maupun pembagian peran di masyarakat",
+                  "Mubah yang nilainya setara antara dikerjakan dan ditinggalkan oleh seluruh warga"
+            ],
+            "kunci": 0,
+            "pembahasan": "Kebutuhan kolektif umat yang menopang kemaslahatan bersama termasuk fardu kifayah."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "6. Peran strategis ilmu pengetahuan dalam mengarahkan tindakan sehari-hari seseorang tampak pada kemampuannya...",
+            "opsi": [
+                  "Menimbang ketepatan fakta dan dalil sebelum mengambil sikap sehingga terhindar dari kekeliruan bertindak",
+                  "Membebaskan seseorang dari kewajiban mempertimbangkan dampak sosial atas pilihannya",
+                  "Mempercepat pengambilan keputusan tanpa perlu menguji kesesuaiannya dengan prinsip kebenaran",
+                  "Menggantikan fungsi doa dan permohonan petunjuk karena seluruh persoalan sudah dapat dihitung"
+            ],
+            "kunci": 0,
+            "pembahasan": "Ilmu membantu memilah yang benar dan keliru serta mengarahkan ketepatan sikap."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "7. Sikap berikut yang justru menyimpang dari tujuan hakiki menuntut ilmu dalam ajaran Islam adalah...",
+            "opsi": [
+                  "Menyampaikan kembali pemahaman yang benar secara santun kepada orang yang membutuhkan",
+                  "Mengembangkan keterampilan berpikir kritis untuk memecahkan persoalan kehidupan bersama",
+                  "Memanfaatkan keunggulan pemahaman untuk memanipulasi atau merugikan pihak yang kurang menguasai informasi",
+                  "Mengaitkan ketekunan belajar dengan peningkatan kualitas ketaatan dan kehati-hatian moral"
+            ],
+            "kunci": 2,
+            "pembahasan": "Menipu atau merugikan orang lain dengan ilmu bertentangan dengan amanah keilmuan."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "8. Apabila seseorang mengamalkan ibadah tanpa bekal ilmu yang memadai, risiko yang paling mungkin terjadi adalah...",
+            "opsi": [
+                  "Kebutuhan terhadap rujukan dalil dan bimbingan guru menjadi tidak relevan lagi",
+                  "Seluruh kekeliruan teknis ibadah gugur dengan sendirinya tanpa perlu evaluasi maupun bimbingan",
+                  "Nilai ibadahnya secara otomatis berlipat ganda akibat ketidaktahuan terhadap tata cara yang baku",
+                  "Pelaksanaan ibadah menyimpang dari ketentuan syariat sehingga keabsahan atau kesempurnaannya terganggu"
+            ],
+            "kunci": 3,
+            "pembahasan": "Ilmu memastikan ibadah berjalan sesuai tuntunan dan terhindar dari kekeliruan."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "9. Pesan mendasar hadis tentang keutamaan menempuh jalan mencari ilmu menegaskan bahwa...",
+            "opsi": [
+                  "Kesungguhan meniti jalan menuntut ilmu menjadi sebab dimudahkannya jalan menuju surga oleh Allah",
+                  "Kewajiban menempuh jalan ilmu hanya melekat pada kelompok usia dewasa akhir",
+                  "Usaha mencari ilmu tidak bernilai ibadah apabila dilakukan bersamaan dengan pemenuhan nafkah",
+                  "Keutamaan perjalanan mencari ilmu hanya berlaku apabila ditempuh di luar daerah asal"
+            ],
+            "kunci": 0,
+            "pembahasan": "Hadis keutamaan ilmu menjanjikan kemudahan jalan menuju surga bagi pencari ilmu."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "10. Keunggulan manusia atas makhluk ciptaan Allah lainnya secara prinsip bertumpu pada...",
+            "opsi": [
+                  "Sifat maksum bawaan yang membuat manusia mustahil tergelincir dalam kesalahan",
+                  "Pemberian akal dan kapasitas ilmu yang menuntut pertanggungjawaban moral serta amanah kekhalifahan",
+                  "Kekekalan masa hidup di dunia yang membebaskan manusia dari batas ajal",
+                  "Ketahanan fisik paling unggul yang membuat manusia kebal terhadap kelelahan dan keterbatasan"
+            ],
+            "kunci": 1,
+            "pembahasan": "Akal dan ilmu membedakan manusia sekaligus mengikatnya pada tanggung jawab."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "11. Perbedaan substantif antara pribadi berilmu dan yang tidak berilmu dalam menghadapi masalah terlihat pada...",
+            "opsi": [
+                  "Kelengkapan atribut formal yang dikenakan saat beraktivitas di luar rumah",
+                  "Kelancaran berbicara di hadapan banyak orang tanpa mempertimbangkan ketepatan isi",
+                  "Besarnya simpanan aset materi yang dimiliki untuk menopang gaya hidup sehari-hari",
+                  "Ketelitian menganalisis sebab-akibat serta kebijaksanaan memilih solusi yang paling tepat"
+            ],
+            "kunci": 3,
+            "pembahasan": "Ilmu membekali ketepatan analisis dan hikmah dalam menyikapi persoalan."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "12. Kebiasaan harian yang paling mencerminkan etos pelajar yang sungguh-sungguh menuntut ilmu adalah...",
+            "opsi": [
+                  "Menganggap materi yang sekali dipahami sudah tidak perlu ditinjau kembali",
+                  "Menepis masukan atas kekeliruan jawaban agar tidak merasa kurang mampu",
+                  "Membaca secara rutin, mengajukan pertanyaan yang relevan dengan adab, serta merangkum pokok materi",
+                  "Menumpuk penyelesaian tugas hingga menjelang tenggat tanpa membaca ulang catatan"
+            ],
+            "kunci": 2,
+            "pembahasan": "Etos belajar tampak dari konsistensi membaca, bertanya santun, dan mencatat/mengevaluasi."
+      },
+      {
+            "topik": "Semangat Keilmuan",
+            "tanya": "13. Di antara amal yang terus mengalirkan pahala bagi seseorang setelah wafat adalah...",
+            "opsi": [
+                  "Kedudukan atau jabatan formal yang pernah disandang semasa hidup",
+                  "Harta kekayaan yang dihabiskan untuk konsumsi mewah pribadi",
+                  "Popularitas nama yang sempat ramai diperbincangkan di media sosial",
+                  "Ilmu bermanfaat yang diamalkan dan diteruskan kepada orang lain"
+            ],
+            "kunci": 3,
+            "pembahasan": "Ilmu yang bermanfaat termasuk amal jariyah yang pahalanya terus mengalir."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "14. Penegasan Q.S. al-Hajj/22: 7 terkait peristiwa hari akhir menekankan bahwa...",
+            "opsi": [
+                  "Kebangkitan dari kubur hanya diperuntukkan bagi sebagian golongan tertentu saja",
+                  "Waktu persis terjadinya kiamat dapat dipastikan melalui perhitungan akal manusia",
+                  "Hari kiamat hanya berupa kiasan moral tanpa kebangkitan jasmani maupun ruhani setelah kematian",
+                  "Datangnya hari kiamat adalah kepastian yang tidak diragukan dan Allah akan membangkitkan seluruh penghuni kubur"
+            ],
+            "kunci": 3,
+            "pembahasan": "Q.S. al-Hajj/22: 7 menegaskan kepastian hari kiamat dan kebangkitan dari kubur."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "15. Fase setelah manusia dibangkitkan dari kubur ketika seluruh makhluk dihimpun untuk mempertanggungjawabkan perbuatannya disebut...",
+            "opsi": [
+                  "Yaumul Fashl",
+                  "Alam Rahim",
+                  "Yaumul Barzakh",
+                  "Yaumul Mahsyar"
+            ],
+            "kunci": 3,
+            "pembahasan": "Setelah kebangkitan, manusia dikumpulkan di Padang Mahsyar (yaumul mahsyar)."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "16. Istilah yaumul hisab dalam tahapan kehidupan akhirat merujuk pada...",
+            "opsi": [
+                  "Penetapan tempat tinggal abadi di surga atau neraka tanpa pemeriksaan amal",
+                  "Tahap penimbangan berat kebaikan dan keburukan pada neraca keadilan",
+                  "Proses perhitungan menyeluruh atas segala amal perbuatan manusia selama di dunia",
+                  "Saat pertama kali sangkakala ditiupkan untuk mengguncang alam semesta"
+            ],
+            "kunci": 2,
+            "pembahasan": "Hisab bermakna perhitungan amal perbuatan manusia."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "17. Hakikat beriman kepada hari akhir mencakup keyakinan bahwa...",
+            "opsi": [
+                  "Tatanan alam semesta akan berlangsung kekal tanpa mengalami kehancuran",
+                  "Seluruh manusia akan langsung memasuki surga tanpa melalui tahapan pemeriksaan amal",
+                  "Kehidupan dunia memiliki batas akhir dan setiap amal akan memperoleh balasan seadil-adilnya dari Allah",
+                  "Kematian mengakhiri seluruh proses pertanggungjawaban atas perbuatan di dunia"
+            ],
+            "kunci": 2,
+            "pembahasan": "Iman kepada hari akhir meliputi keyakinan akan berakhirnya dunia, kebangkitan, hisab, dan pembalasan."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "18. Pesan utama Q.S. az-Zalzalah/99: 7-8 mengenai balasan amal menegaskan bahwa...",
+            "opsi": [
+                  "Balasan atas perbuatan manusia tuntas seluruhnya selama hidup di dunia",
+                  "Amal kebaikan yang berukuran sangat kecil tidak diperhitungkan di sisi Allah",
+                  "Kebaikan maupun keburukan sekecil apa pun tetap akan diperlihatkan dan dibalas secara adil",
+                  "Hanya pelanggaran besar yang dicatat dan diperhitungkan pada hari pembalasan"
+            ],
+            "kunci": 2,
+            "pembahasan": "Q.S. az-Zalzalah ayat 7-8 menegaskan bahwa kebaikan atau keburukan seberat zarrah pun akan dibalas."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "19. Dampak nyata keimanan kepada hari akhir pada perilaku keseharian seseorang terlihat dari...",
+            "opsi": [
+                  "Mudah berputus asa dari ampunan Allah ketika menghadapi kesalahan",
+                  "Sikap mawas diri dalam berucap dan bertindak karena menyadari adanya pertanggungjawaban di akhirat",
+                  "Sikap sewenang-wenang terhadap orang lain karena merasa tidak ada pengawasan akhirat",
+                  "Kecenderungan mengabaikan kewajiban syariat demi mengejar kepuasan sesaat"
+            ],
+            "kunci": 1,
+            "pembahasan": "Keyakinan pada hari akhir menumbuhkan mawas diri dan tanggung jawab moral."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "20. Peristiwa berikut yang digolongkan sebagai tanda kiamat kubra dalam ajaran Islam adalah...",
+            "opsi": [
+                  "Meluasnya jaringan perdagangan lintas wilayah",
+                  "Menipisnya ilmu agama akibat wafatnya para ulama",
+                  "Terbitnya matahari dari arah barat",
+                  "Berlomba-lombanya manusia mendirikan bangunan yang sangat tinggi"
+            ],
+            "kunci": 2,
+            "pembahasan": "Terbitnya matahari dari barat merupakan salah satu tanda kiamat kubra."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "21. Fungsi keimanan kepada hari akhir dalam membentuk kepribadian muslim adalah...",
+            "opsi": [
+                  "Mengurangi kepekaan sosial terhadap penderitaan sesama",
+                  "Menimbulkan kecemasan berlebihan yang menghambat aktivitas positif",
+                  "Mendorong kesungguhan beramal saleh dan menahan diri dari perbuatan tercela",
+                  "Membuat seseorang mengendurkan ikhtiar karena mengandalkan pertolongan semata"
+            ],
+            "kunci": 2,
+            "pembahasan": "Iman kepada hari akhir memotivasi amal saleh dan pengendalian diri."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "22. Fenomena berikut yang termasuk tanda-tanda menjelang hari kiamat dalam kajian keislaman adalah...",
+            "opsi": [
+                  "Melemahnya adab, meluasnya ketidaktahuan, serta merebaknya berbagai fitnah",
+                  "Hilangnya pergantian musim di permukaan bumi",
+                  "Dihapusnya catatan amal seluruh makhluk sebelum ajal menjemput",
+                  "Berhentinya perputaran waktu secara serentak di seluruh tata surya"
+            ],
+            "kunci": 0,
+            "pembahasan": "Kemerosotan akhlak, minimnya ilmu, dan maraknya fitnah merupakan bagian dari tanda-tanda hari kiamat."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "23. Pasangan istilah hari akhir beserta maknanya yang tepat adalah...",
+            "opsi": [
+                  "Yaumul Hisab: hari dihancurkannya seluruh gunung",
+                  "Yaumul Mizan: hari penimbangan amal perbuatan manusia",
+                  "Yaumul Jaza': hari ditiupkannya sangkakala pertama kali",
+                  "Yaumul Ba'ats: hari penentuan balasan di surga atau neraka"
+            ],
+            "kunci": 1,
+            "pembahasan": "Yaumul Mizan berarti hari penimbangan amal."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "24. Dalam membaca Al-Qur'an, berhenti sejenak pada tanda waqaf untuk mengatur napas bertujuan untuk...",
+            "opsi": [
+                  "Mengubah hukum bacaan idgham menjadi izhar secara otomatis",
+                  "Menghapus bunyi harakat akhir pada kata yang diwaqafkan",
+                  "Mempercepat penyelesaian bacaan satu juz dalam waktu singkat",
+                  "Menjaga ketepatan pelafalan sekaligus memelihara kejelasan makna ayat"
+            ],
+            "kunci": 3,
+            "pembahasan": "Waqaf membantu pengaturan napas dan menjaga keutuhan makna."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "25. Bagian saluran dan pembuluh pada leher hewan yang wajib terputus saat penyembelihan syar'i adalah...",
+            "opsi": [
+                  "Daun telinga dan pangkal lidah bagian dalam",
+                  "Lapisan kulit punggung dan persendian tulang rusuk",
+                  "Pangkal ekor, ujung tanduk, dan bagian kuku depan",
+                  "Saluran napas (hulqum), saluran makanan (mari'), dan dua urat leher (wadajain)"
+            ],
+            "kunci": 3,
+            "pembahasan": "Penyembelihan yang sah memotong hulqum, mari', dan wadajain."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "26. Salah satu kriteria kelayakan hewan untuk disembelih dalam kurban maupun konsumsi syar'i adalah...",
+            "opsi": [
+                  "Mengalami kebutaan yang jelas pada salah satu matanya sejak lama",
+                  "Mengalami patah kaki parah sehingga tidak mampu berjalan ke tempat penyembelihan",
+                  "Kondisi fisik sehat, bebas cacat berat yang mengurangi daging, dan mencukupi batas umur",
+                  "Mengalami sakit berat yang berpotensi menyebabkan kematian sebelum disembelih"
+            ],
+            "kunci": 2,
+            "pembahasan": "Hewan kurban/sembelihan harus sehat, tidak cacat berat, dan cukup umur."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "27. Waktu pelaksanaan aqiqah yang paling utama menurut sunnah adalah pada hari ke-...",
+            "opsi": [
+                  "Ketujuh setelah kelahiran anak",
+                  "Pertama pada bulan Ramadan",
+                  "Kesepuluh pada bulan Zulhijah",
+                  "Pertama setelah akad nikah dilangsungkan"
+            ],
+            "kunci": 0,
+            "pembahasan": "Waktu aqiqah yang dianjurkan dalam sunnah adalah hari ketujuh setelah kelahiran."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "28. Ketentuan batas umur minimal hewan kurban dalam fikih yang tepat adalah...",
+            "opsi": [
+                  "Hewan ternak jenis apa pun tanpa ketentuan umur",
+                  "Anak kambing berusia dua bulan yang baru lepas menyusu",
+                  "Unggas pedaging dewasa dan itik petelur yang sudah bertelur",
+                  "Kambing/domba minimal berumur 1 tahun (atau domba jadza'ah) dan sapi/unta minimal berumur 2 tahun"
+            ],
+            "kunci": 3,
+            "pembahasan": "Ketentuan umur minimal hewan kurban adalah kambing/domba (1 tahun/ketentuan jadza'ah) dan sapi/kerbau/unta (2 tahun/5 tahun)."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "29. Sikap yang sesuai dengan ketentuan syariat bagi mudhahi (orang yang berkurban) terkait daging kurban adalah...",
+            "opsi": [
+                  "Menyalurkan daging kepada yang berhak seperti fakir miskin dan kerabat dengan ikhlas, serta tidak memperjualbelikannya",
+                  "Membagikan daging kurban khusus kepada warga yang sudah berkecukupan",
+                  "Menunda pembagian daging hingga kualitasnya menurun karena enggan menyalurkan",
+                  "Menjual sebagian daging kurban untuk menambah modal usaha pribadi"
+            ],
+            "kunci": 0,
+            "pembahasan": "Daging kurban tidak boleh dijual dan dianjurkan dibagikan kepada yang berhak."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "30. Hikmah sosial dari ibadah kurban dalam kehidupan bermasyarakat adalah...",
+            "opsi": [
+                  "Memperkuat solidaritas, kepedulian terhadap sesama, serta ungkapan syukur atas nikmat Allah",
+                  "Melemahkan kebiasaan berbagi kepada warga sekitar",
+                  "Menjadikan penyembelihan hewan sebagai sarana pamer kemampuan finansial",
+                  "Memperlebar jarak sosial antara kelompok mampu dan kurang mampu"
+            ],
+            "kunci": 0,
+            "pembahasan": "Kurban menumbuhkan kepedulian sosial, solidaritas, dan rasa syukur."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "31. Rentang waktu penyembelihan hewan kurban dimulai setelah salat Iduladha pada 10 Zulhijah hingga...",
+            "opsi": [
+                  "Selesai pelaksanaan salat Idulfitri",
+                  "Tanggal 1 Muharam pada tahun hijriah berikutnya",
+                  "Terbenamnya matahari pada hari Tasyrik terakhir (13 Zulhijah)",
+                  "Waktu subuh pada tanggal 9 Zulhijah (hari Arafah)"
+            ],
+            "kunci": 2,
+            "pembahasan": "Waktu kurban berlaku sejak selesai salat Iduladha (10 Zulhijah) sampai terbenam matahari 13 Zulhijah."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "32. Pokok ajaran Q.S. al-Hujurat/49: 13 mengenai penciptaan manusia bersuku-suku dan berbangsa-bangsa adalah...",
+            "opsi": [
+                  "Agar ukuran kemuliaan seseorang disandarkan pada kekayaan harta yang dimiliki",
+                  "Agar terbentuk sekat eksklusif yang memicu permusuhan atas dasar perbedaan",
+                  "Agar setiap kelompok membanggakan garis keturunan dan merendahkan kelompok lain",
+                  "Agar manusia saling mengenal (lita'arafu), sedangkan kemuliaan di sisi Allah ditentukan oleh ketakwaan"
+            ],
+            "kunci": 3,
+            "pembahasan": "Q.S. al-Hujurat/49: 13 menekankan ta'aruf (saling mengenal) dan takwa sebagai tolok ukur kemuliaan."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "33. Komunikasi Islami dapat dipahami sebagai penyampaian pesan yang...",
+            "opsi": [
+                  "Mengabaikan kondisi dan perasaan pihak yang diajak bicara",
+                  "Menyebarkan kabar yang belum pasti demi menarik perhatian khalayak",
+                  "Memadukan kejujuran, kesantunan, ketepatan informasi, dan tujuan kebaikan sesuai tuntunan Islam",
+                  "Mengutamakan kemenangan berdebat meskipun memakai kata-kata kasar"
+            ],
+            "kunci": 2,
+            "pembahasan": "Komunikasi Islami bertumpu pada kejujuran, kesantunan, kebenaran, dan kebaikan."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "34. Etika yang tepat saat mengikuti rapat atau diskusi kelompok secara Islami adalah...",
+            "opsi": [
+                  "Mendengarkan pendapat secara saksama, berbicara santun, dan menghormati kesepakatan bersama",
+                  "Asyik memakai gawai saat peserta lain sedang menyampaikan gagasan",
+                  "Memaksakan pendapat sendiri tanpa mempertimbangkan usulan anggota lain",
+                  "Menyela pembicaraan orang lain dengan nada suara yang tinggi"
+            ],
+            "kunci": 0,
+            "pembahasan": "Adab musyawarah/diskusi menuntut menyimak, berkata sopan, dan menghargai keputusan bersama."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "35. Penerapan komunikasi Islami dalam interaksi sehari-hari memberikan manfaat berupa...",
+            "opsi": [
+                  "Membuat pesan menjadi ambigu dan sulit dipahami",
+                  "Menurunkan tingkat kepercayaan di dalam kelompok belajar",
+                  "Memicu kesalahpahaman berulang dan prasangka negatif antarteman",
+                  "Menguatkan silaturahmi, meminimalkan salah paham, serta menciptakan rasa saling percaya"
+            ],
+            "kunci": 3,
+            "pembahasan": "Komunikasi yang jujur dan santun menjaga kerukunan serta mencegah salah paham."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "36. Hal berikut yang BUKAN merupakan manfaat dari etika pergaulan Islami adalah...",
+            "opsi": [
+                  "Membiasakan sikap saling menghargai dalam interaksi",
+                  "Menjaga kehormatan diri maupun orang lain dalam pergaulan",
+                  "Menumbuhkan fanatisme sempit yang membela kelompok secara membabi buta",
+                  "Memelihara kerukunan di tengah perbedaan latar belakang"
+            ],
+            "kunci": 2,
+            "pembahasan": "Fanatisme buta bertentangan dengan nilai keadilan dan etika pergaulan Islam."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "37. Perilaku berikut yang TIDAK sejalan dengan adab pergaulan Islami adalah...",
+            "opsi": [
+                  "Memberikan pertolongan saat teman mengalami kesulitan",
+                  "Menjaga amanah serta rahasia yang dipercayakan teman",
+                  "Menyapa dengan salam dan wajah ramah ketika berjumpa",
+                  "Mengejek kekurangan fisik maupun latar belakang keluarga teman"
+            ],
+            "kunci": 3,
+            "pembahasan": "Mengolok atau merendahkan orang lain dilarang dalam ajaran Islam."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "38. Pergaulan Islami merupakan pola hubungan sosial yang...",
+            "opsi": [
+                  "Diarahkan semata-mata untuk memenuhi kesenangan sementara",
+                  "Dibatasi hanya kepada orang-orang yang memiliki pandangan sama persis",
+                  "Dilepaskan dari aturan moral selama dianggap seru oleh lingkungan sebaya",
+                  "Dibingkai oleh batasan syariat dan akhlak mulia demi menjaga kehormatan diri serta ketertiban lingkungan"
+            ],
+            "kunci": 3,
+            "pembahasan": "Pergaulan Islami berlandaskan adab, kehormatan diri, dan tanggung jawab syariat."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "39. Bacaan yang dianjurkan ketika memandang sesuatu yang mengagumkan agar senantiasa mengaitkannya pada kehendak Allah adalah...",
+            "opsi": [
+                  "A'udzubillahiminasy-syaithanirrajim",
+                  "Innalillahi wa inna ilaihi raji'un",
+                  "Astaghfirullahal'azim",
+                  "Masya Allah / Tabarakallah"
+            ],
+            "kunci": 3,
+            "pembahasan": "Mengucapkan 'Masya Allah' atau 'Tabarakallah' mengembalikan kekaguman pada kehendak dan karunia Allah."
+      },
+      {
+            "topik": "Etika Pergaulan & Komunikasi Islami",
+            "tanya": "40. Sikap yang mencerminkan etika bermedia sosial sesuai ajaran Islam adalah...",
+            "opsi": [
+                  "Melakukan tabayyun sebelum menyebarkan informasi serta menjaga kesantunan dalam berkomentar",
+                  "Mengunggah informasi pribadi orang lain tanpa persetujuan",
+                  "Menuliskan sindiran tajam yang merendahkan pengguna lain",
+                  "Meneruskan informasi yang belum terverifikasi demi mengejar viralitas"
+            ],
+            "kunci": 0,
+            "pembahasan": "Tabayyun dan tutur kata yang santun penting agar tidak menyebarkan hoaks atau menyakiti orang lain."
+      },
+      {
+            "topik": "Sejarah Peradaban Islam (Turki Usmani)",
+            "tanya": "41. Pelajaran berharga dari peristiwa pembebasan Konstantinopel oleh Sultan Muhammad al-Fatih adalah...",
+            "opsi": [
+                  "Tindakan tergesa-gesa tanpa perhitungan matang di lapangan",
+                  "Pengabaian terhadap perkembangan ilmu pengetahuan dan strategi militer",
+                  "Perpaduan perencanaan matang, kepemimpinan kuat, dan sikap menghormati penduduk setempat",
+                  "Penghancuran menyeluruh rumah ibadah serta perampasan harta warga sipil"
+            ],
+            "kunci": 2,
+            "pembahasan": "Pembebasan Konstantinopel meneladani strategi matang, keteguhan iman, dan perlindungan penduduk."
+      },
+      {
+            "topik": "Sejarah Peradaban Islam (Turki Usmani)",
+            "tanya": "42. Ikhtiar nyata Muhammad al-Fatih dalam upaya pembebasan Konstantinopel antara lain tampak pada...",
+            "opsi": [
+                  "Persiapan strategi militer yang terukur, penguasaan ilmu, serta pemindahan kapal melintasi daratan",
+                  "Mengabaikan pertimbangan para penasihat dan ulama pendamping",
+                  "Mengandalkan kekuatan fisik semata tanpa riset dan latihan terencana",
+                  "Menghentikan seluruh upaya setelah menghadapi hambatan pada tahap awal"
+            ],
+            "kunci": 0,
+            "pembahasan": "Muhammad al-Fatih memadukan kesiapan strategi, ilmu, dan inovasi taktik."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "43. Keterkaitan antara tingkat keimanan kepada hari akhir dan perilaku sehari-hari seseorang adalah...",
+            "opsi": [
+                  "Semakin kokoh keimanan kepada hari akhir, semakin kuat dorongan untuk berbuat baik dan menjauhi maksiat",
+                  "Keyakinan pada hari akhir hanya muncul ketika seseorang sedang ditimpa musibah",
+                  "Semakin yakin pada hari akhir, seseorang cenderung menunda kewajiban yang ada",
+                  "Keyakinan pada hari akhir tidak memiliki pengaruh terhadap cara seseorang bersikap di dunia"
+            ],
+            "kunci": 0,
+            "pembahasan": "Iman kepada hari akhir memperkuat kesadaran beramal saleh dan menjauhi dosa."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "44. Gambaran neraka dalam ajaran Islam menjelaskan bahwa tempat tersebut merupakan...",
+            "opsi": [
+                  "Tempat berkumpulnya hamba-hamba yang memperoleh rida Allah",
+                  "Persinggahan sementara yang pasti dilalui selamanya oleh orang bertakwa",
+                  "Tempat pembalasan azab yang pedih bagi pihak yang ingkar dan menolak kebenaran",
+                  "Tempat kenikmatan abadi yang disediakan bagi seluruh makhluk tanpa kecuali"
+            ],
+            "kunci": 2,
+            "pembahasan": "Neraka adalah balasan azab bagi orang-orang yang ingkar dan durhaka."
+      },
+      {
+            "topik": "Iman kepada Hari Akhir",
+            "tanya": "45. Gambaran dahsyatnya hari kiamat pada Q.S. at-Takwir/81: 1-5 antara lain ditunjukkan oleh peristiwa...",
+            "opsi": [
+                  "Bertambahnya jumlah penduduk secara damai dan merata",
+                  "Mekarnya seluruh tumbuhan secara serentak pada musim semi",
+                  "Digulungnya matahari, berjatuhannya bintang-bintang, dan diguncangkannya gunung-gunung",
+                  "Turunnya hujan ringan yang menyejukkan seluruh permukaan bumi"
+            ],
+            "kunci": 2,
+            "pembahasan": "Q.S. at-Takwir ayat 1-5 menggambarkan perubahan besar kosmos saat hari kiamat."
+      },
+      {
+            "topik": "Waqaf & Tajwid",
+            "tanya": "46. Cara membaca pada tanda waqaf saktah di dalam Al-Qur'an adalah...",
+            "opsi": [
+                  "Membaca huruf pada tanda itu dengan dengung panjang enam harakat",
+                  "Mengulang bacaan dari awal surat setiap kali menjumpai tanda tersebut",
+                  "Berhenti sejenak tanpa mengambil napas baru, kemudian melanjutkan bacaan",
+                  "Berhenti cukup lama sambil membaca doa khusus di luar ayat"
+            ],
+            "kunci": 2,
+            "pembahasan": "Saktah adalah berhenti sebentar tanpa mengambil napas sebelum menyambung bacaan."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "47. Ketentuan jumlah hewan aqiqah untuk anak laki-laki menurut sunnah yang masyhur adalah...",
+            "opsi": [
+                  "Tidak ditentukan jumlah hewannya",
+                  "Tiga ekor sapi betina",
+                  "Dua ekor kambing/domba yang setara",
+                  "Satu ekor unta dewasa"
+            ],
+            "kunci": 2,
+            "pembahasan": "Sunnah aqiqah yang masyhur menetapkan dua ekor kambing/domba untuk anak laki-laki dan satu ekor untuk anak perempuan."
+      },
+      {
+            "topik": "Asmaul Husna",
+            "tanya": "48. Makna Asmaul Husna Al-'Alim (Maha Mengetahui) mengandung pengertian bahwa ilmu Allah...",
+            "opsi": [
+                  "Mencakup segala sesuatu secara sempurna, baik yang tampak maupun yang tersembunyi",
+                  "Hanya meliputi masa lalu dan masa yang sedang berlangsung",
+                  "Berkembang secara bertahap melalui proses belajar seperti makhluk",
+                  "Terbatas pada peristiwa yang terjadi di wilayah bumi saja"
+            ],
+            "kunci": 0,
+            "pembahasan": "Al-'Alim berarti Allah Maha Mengetahui segala sesuatu secara menyeluruh."
+      },
+      {
+            "topik": "Waqaf & Tajwid",
+            "tanya": "49. Pengertian saktah dalam kajian ilmu tajwid adalah...",
+            "opsi": [
+                  "Pengguguran bunyi huruf secara total saat diucapkan",
+                  "Keharusan menyambung bacaan tanpa jeda sedikit pun",
+                  "Jeda bacaan singkat sekitar dua harakat tanpa mengambil napas sebelum meneruskan ayat",
+                  "Keharusan berhenti mutlak karena makna kalimat telah berakhir sempurna"
+            ],
+            "kunci": 2,
+            "pembahasan": "Saktah bermakna berhenti sejenak tanpa bernapas lalu melanjutkan bacaan."
+      },
+      {
+            "topik": "Penyembelihan, Kurban & Aqiqah",
+            "tanya": "50. Jumlah hewan aqiqah yang disunnahkan berturut-turut untuk anak laki-laki dan anak perempuan adalah...",
+            "opsi": [
+                  "Empat ekor dan satu ekor",
+                  "Tiga ekor dan dua ekor",
+                  "Dua ekor dan satu ekor",
+                  "Satu ekor dan dua ekor"
+            ],
+            "kunci": 2,
+            "pembahasan": "Ketentuan yang umum diajarkan adalah dua ekor untuk anak laki-laki dan satu ekor untuk anak perempuan."
+      }
+];
+
+    let indexAktif = 0;
+    let jawabanUser = new Array(bankSoal.length).fill(null);
+    let sisaDetik = DURASI_MENIT * 60;
+    let timerInterval = null;
+    let sudahTerkunci = false;
+
+    const timerEl = document.getElementById("timer");
+    const navNomorEl = document.getElementById("nav-nomor");
+    const nomorTeksEl = document.getElementById("nomor-teks");
+    const badgeTipeEl = document.getElementById("badge-tipe");
+    const pertanyaanEl = document.getElementById("pertanyaan");
+    const opsiListEl = document.getElementById("opsi-list");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnSubmit = document.getElementById("btn-submit");
+
+    const ujianPanel = document.getElementById("ujian-panel");
+    const lockPanel = document.getElementById("lock-panel");
+    const lockTitleEl = document.getElementById("lock-title");
+    const lockDescEl = document.getElementById("lock-desc");
+    const skorAkhirEl = document.getElementById("skor-akhir");
+    const detailSkorEl = document.getElementById("detail-skor");
+    const pembahasanListEl = document.getElementById("pembahasan-list");
+
+    const inputPin = document.getElementById("input-pin");
+    const btnUnlock = document.getElementById("btn-unlock");
+    const pesanPin = document.getElementById("pesan-pin");
+
+    function formatWaktu(detikTotal) {
+      const menit = String(Math.floor(detikTotal / 60)).padStart(2, "0");
+      const detik = String(detikTotal % 60).padStart(2, "0");
+      return `${menit}:${detik}`;
+    }
+
+    function renderNavNomor() {
+      navNomorEl.innerHTML = "";
+      bankSoal.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-nomor";
+        if (idx === indexAktif) btn.classList.add("aktif");
+        if (jawabanUser[idx] !== null) btn.classList.add("terjawab");
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => {
+          indexAktif = idx;
+          renderSoal();
+        });
+        navNomorEl.appendChild(btn);
+      });
+    }
+
+    function renderSoal() {
+      const soal = bankSoal[indexAktif];
+      nomorTeksEl.textContent = `Soal ${indexAktif + 1} dari ${bankSoal.length}`;
+      badgeTipeEl.textContent = soal.topik || "Pilihan Ganda";
+      pertanyaanEl.textContent = soal.tanya;
+
+      opsiListEl.innerHTML = "";
+      const hurufOpsi = ["A", "B", "C", "D"];
+
+      soal.opsi.forEach((teksOpsi, idxOpsi) => {
+        const item = document.createElement("div");
+        item.className = "opsi-item";
+        if (jawabanUser[indexAktif] === idxOpsi) {
+          item.classList.add("dipilih");
+        }
+
+        item.innerHTML = `
+          <span class="opsi-huruf">${hurufOpsi[idxOpsi]}.</span>
+          <span>${teksOpsi}</span>
+        `;
+
+        item.addEventListener("click", () => {
+          jawabanUser[indexAktif] = idxOpsi;
+          renderSoal();
+        });
+
+        opsiListEl.appendChild(item);
+      });
+
+      btnPrev.disabled = indexAktif === 0;
+      btnNext.disabled = indexAktif === bankSoal.length - 1;
+      renderNavNomor();
+    }
+
+    function mulaiTimer() {
+      timerEl.textContent = formatWaktu(sisaDetik);
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (sudahTerkunci) return;
+        sisaDetik--;
+        timerEl.textContent = formatWaktu(sisaDetik);
+
+        if (sisaDetik <= 0) {
+          kunciDanSubmit(
+            "Waktu Ujian Habis (Auto-Submit)",
+            `Alokasi waktu ${DURASI_MENIT} menit telah berakhir. Ujian otomatis dikunci di perangkat ini.`
+          );
+        }
+      }, 1000);
+    }
+
+    function hitungHasil() {
+      let benar = 0;
+      bankSoal.forEach((soal, idx) => {
+        if (jawabanUser[idx] === soal.kunci) {
+          benar++;
+        }
+      });
+      const nilai = Math.round((benar / bankSoal.length) * 100);
+      return { benar, nilai };
+    }
+
+    function tampilkanLayarTerkunci(dataKunci) {
+      sudahTerkunci = true;
+      clearInterval(timerInterval);
+
+      ujianPanel.style.display = "none";
+      lockPanel.style.display = "block";
+      timerEl.textContent = "TERKUNCI";
+
+      lockTitleEl.textContent = dataKunci.judul;
+      lockDescEl.textContent = dataKunci.deskripsi;
+      skorAkhirEl.textContent = dataKunci.nilai;
+      detailSkorEl.textContent = `Benar ${dataKunci.benar} dari ${bankSoal.length} soal`;
+
+      const hurufOpsi = ["A", "B", "C", "D"];
+      pembahasanListEl.innerHTML = "<h3 style='color:#be185d; margin-bottom:4px;'>Kunci & Pembahasan</h3>";
+
+      bankSoal.forEach((soal, idx) => {
+        const jwb = dataKunci.jawabanUser[idx];
+        const isBenar = jwb === soal.kunci;
+        const labelJwb = jwb === null || jwb === undefined ? "Kosong" : hurufOpsi[jwb];
+        const labelKnc = hurufOpsi[soal.kunci];
+
+        const div = document.createElement("div");
+        div.className = "pembahasan-item";
+        div.innerHTML = `
+          <strong>Soal ${idx + 1} (${soal.topik}):</strong><br/>
+          Jawaban: <b>${labelJwb}</b> (${isBenar ? "✅ Benar" : "❌ Salah"}) •
+          Kunci: <b>${labelKnc}</b><br/>
+          <em>Pembahasan:</em> ${soal.pembahasan}
+        `;
+        pembahasanListEl.appendChild(div);
+      });
+    }
+
+    function kunciDanSubmit(judul, deskripsi) {
+      if (sudahTerkunci) return;
+      const { benar, nilai } = hitungHasil();
+
+      const payload = {
+        terkunci: true,
+        judul,
+        deskripsi,
+        benar,
+        nilai,
+        jawabanUser
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      tampilkanLayarTerkunci(payload);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && !sudahTerkunci) {
+        kunciDanSubmit(
+          "Auto-Submit: Terdeteksi Keluar Tab!",
+          "Sistem mendeteksi perangkat meninggalkan halaman ujian. Sesi langsung di-submit dan dikunci permanen hingga diizinkan pengawas."
+        );
+      }
+    });
+
+    btnUnlock.addEventListener("click", function () {
+      if (inputPin.value.trim() === PIN_PENGAWAS) {
+        localStorage.removeItem(STORAGE_KEY);
+        inputPin.value = "";
+        pesanPin.textContent = "";
+        sudahTerkunci = false;
+        indexAktif = 0;
+        jawabanUser = new Array(bankSoal.length).fill(null);
+        sisaDetik = DURASI_MENIT * 60;
+
+        lockPanel.style.display = "none";
+        ujianPanel.style.display = "block";
+        renderSoal();
+        mulaiTimer();
+      } else {
+        pesanPin.textContent = "PIN pengawas salah! Akses ulang ditolak.";
+      }
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (indexAktif > 0) {
+        indexAktif--;
+        renderSoal();
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (indexAktif < bankSoal.length - 1) {
+        indexAktif++;
+        renderSoal();
+      }
+    });
+
+    btnSubmit.addEventListener("click", () => {
+      kunciDanSubmit(
+        "Ujian Selesai & Terkunci",
+        "Jawaban telah dikumpulkan. Perangkat terkunci agar tidak dapat mengulang tanpa izin pengawas."
+      );
+    });
+
+    (function cekStatusAwal() {
+      const tersimpan = localStorage.getItem(STORAGE_KEY);
+      if (tersimpan) {
+        try {
+          const dataKunci = JSON.parse(tersimpan);
+          if (dataKunci && dataKunci.terkunci) {
+            tampilkanLayarTerkunci(dataKunci);
+            return;
+          }
+        } catch (e) {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+      renderSoal();
+      mulaiTimer();
+    })();
+  </script>
+</body>
+</html>
